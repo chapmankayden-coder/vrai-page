@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vivid Ridge AI — Never miss another call.</title>
+<meta name="description" content="An AI receptionist that answers your phone, qualifies leads, and books appointments around the clock. Built for HVAC, plumbing, and service businesses with 3-15 technicians." />
+
+<meta property="og:title" content="Vivid Ridge AI" />
+<meta property="og:description" content="The average HVAC company misses 32% of calls. Our AI catches every one. Try it: call (405) 603-0892." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #fafaf7;
+    --bg-elevated: #ffffff;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --ink-faint: #8a8a8a;
+    --line: #e8e8e3;
+    --accent: #1a1a1a;
+    --accent-hover: #000000;
+    --warning: #c0392b;
+    --max: 1080px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ─── Nav ──────────────────────────────────────────────────────── */
+  nav {
+    padding: 32px 0;
+    position: relative;
+    z-index: 10;
+  }
+  nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo span {
+    font-style: italic;
+    font-weight: 400;
+  }
+  nav .nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  nav .nav-links a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  nav .nav-links a:hover { color: var(--ink); }
+
+  @media (max-width: 720px) {
+    nav .nav-links { display: none; }
+  }
+
+  /* ─── Hero ──────────────────────────────────────────────────────── */
+  .hero {
+    padding: 80px 0 100px;
+    text-align: center;
+    position: relative;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-faint);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.1s;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.2s;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-soft);
+  }
+
+  .hero-sub {
+    font-size: clamp(18px, 2.2vw, 22px);
+    color: var(--ink-soft);
+    max-width: 580px;
+    margin: 0 auto 56px;
+    line-height: 1.45;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.35s;
+  }
+
+  /* ─── Phone CTA ──────────────────────────────────────────────────── */
+  .phone-cta {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    padding: 28px 56px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg-elevated);
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.5s;
+  }
+  .phone-cta:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 24px 48px -16px rgba(0,0,0,0.12);
+  }
+  .phone-cta-label {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+  }
+  .phone-cta-number {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 48px);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .phone-cta-hint {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--ink-faint);
+    font-style: italic;
+    max-width: 320px;
+    text-align: center;
+    line-height: 1.45;
+  }
+
+  .hero-note {
+    margin-top: 40px;
+    font-size: 14px;
+    color: var(--ink-faint);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.7s;
+  }
+  .hero-note span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #2ea043;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── The "shocking stats" strip ───────────────────────────────────── */
+  .stats-strip {
+    padding: 80px 0;
+    border-top: 1px solid var(--line);
+    background: var(--bg-elevated);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .stat {
+    background: var(--bg-elevated);
+    padding: 48px 36px;
+    text-align: left;
+  }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .stat-num span {
+    font-size: 36px;
+    font-style: italic;
+    color: var(--ink-faint);
+    font-weight: 300;
+  }
+  .stat-text {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .stat-source {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+  @media (max-width: 720px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .stat-num { font-size: 56px; }
+  }
+
+  /* ─── What happens when you call ───────────────────────────────────── */
+  .call-flow {
+    padding: 100px 0;
+    border-top: 1px solid var(--line);
+  }
+  .call-flow .flow-intro {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .call-flow .section-label-centered {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+    margin-bottom: 20px;
+  }
+  .call-flow h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(32px, 4.5vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .call-flow h2 em { font-style: italic; color: var(--ink-soft); }
+
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .flow-step {
+    text-align: left;
+  }
+  .flow-step-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-faint);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .flow-step-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .flow-step-body {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  @media (max-width: 720px) {
+    .flow-steps { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  }
+  @media (max-width: 480px) {
+    .flow-steps { grid-template-columns: 1fr; }
+  }
+
+  /* ─── Section base ──────────────────────────────────────────── */
+  section.standard {
+    padding: 120px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+    margin-bottom: 24px;
+  }
+
+  h2.section-h {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 24px;
+    max-width: 720px;
+  }
+  h2.section-h em {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .lede {
+    font-size: clamp(17px, 2vw, 20px);
+    color: var(--ink-soft);
+    max-width: 620px;
+    line-height: 1.55;
+    margin-bottom: 64px;
+  }
+
+  /* ─── ROI CALCULATOR ─────────────────────────────────────────── */
+  .calculator {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 120px 0;
+  }
+  .calculator h2 {
+    color: var(--bg);
+  }
+  .calculator h2 em {
+    color: rgba(255,255,255,0.55);
+  }
+  .calculator .lede {
+    color: rgba(255,255,255,0.7);
+  }
+  .calculator .section-label {
+    color: rgba(255,255,255,0.5);
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 48px;
+    align-items: start;
+  }
+
+  .calc-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .calc-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+  }
+  .calc-field-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .calc-value {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 40px;
+    letter-spacing: -0.02em;
+    color: var(--bg);
+    line-height: 1;
+  }
+  .calc-value .unit {
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    font-style: italic;
+    font-weight: 300;
+    margin-left: 6px;
+  }
+
+  .calc-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2px;
+    background: rgba(255,255,255,0.15);
+    outline: none;
+    cursor: pointer;
+  }
+  .calc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--bg);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .calc-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+  }
+  .calc-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--bg);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+  }
+  .calc-range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Calculator output panel */
+  .calc-result {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 56px 48px;
+    text-align: center;
+    position: sticky;
+    top: 32px;
+  }
+  .calc-result-label {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+  }
+  .calc-result-amount {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(56px, 8vw, 88px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--bg);
+    margin-bottom: 12px;
+    transition: opacity 0.2s ease;
+  }
+  .calc-result-period {
+    font-size: 16px;
+    font-style: italic;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 32px;
+  }
+  .calc-result-divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 0 auto 32px;
+  }
+  .calc-result-yearly {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+  }
+  .calc-result-yearly strong {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    color: var(--bg);
+    font-size: 18px;
+  }
+  .calc-cta {
+    display: inline-block;
+    margin-top: 36px;
+    padding: 14px 28px;
+    border: 1px solid var(--bg);
+    color: var(--bg);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  .calc-cta:hover {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  @media (max-width: 800px) {
+    .calc-grid { grid-template-columns: 1fr; gap: 56px; }
+    .calc-result { position: static; padding: 48px 32px; }
+  }
+
+  /* ─── How it works ──────────────────────────────────────────── */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .step {
+    padding: 56px 40px;
+    background: var(--bg);
+  }
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 56px;
+    color: var(--ink-faint);
+    line-height: 1;
+    margin-bottom: 32px;
+  }
+  .step h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: -0.015em;
+    margin-bottom: 12px;
+  }
+  .step p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  @media (max-width: 720px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+
+  /* ─── Features ──────────────────────────────────────────── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 64px 80px;
+    margin-top: 32px;
+  }
+  .feature h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.015em;
+    margin-bottom: 10px;
+  }
+  .feature p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .feature .marker {
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--ink);
+    margin-bottom: 18px;
+    vertical-align: middle;
+  }
+  @media (max-width: 720px) {
+    .features-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  /* ─── Demo invitation panel ──────────────────────────────── */
+  .demo-panel {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 96px 0;
+    text-align: center;
+    border-top: none;
+  }
+  .demo-panel h2 {
+    color: var(--bg);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .demo-panel h2 em {
+    color: rgba(255,255,255,0.55);
+  }
+  .demo-panel .lede {
+    color: rgba(255,255,255,0.7);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 56px;
+  }
+  .demo-panel .phone-cta {
+    background: transparent;
+    border-color: rgba(255,255,255,0.2);
+  }
+  .demo-panel .phone-cta:hover {
+    border-color: var(--bg);
+    background: rgba(255,255,255,0.04);
+    box-shadow: 0 24px 48px -16px rgba(0,0,0,0.5);
+  }
+  .demo-panel .phone-cta-label { color: rgba(255,255,255,0.5); }
+  .demo-panel .phone-cta-number { color: var(--bg); }
+  .demo-panel .phone-cta-hint { color: rgba(255,255,255,0.5); }
+
+  /* ─── Pricing — three tiers ─────────────────────────────── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .pricing-card {
+    border: 1px solid var(--line);
+    padding: 48px 36px;
+    background: var(--bg-elevated);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .pricing-card.featured {
+    border-color: var(--ink);
+    border-width: 1.5px;
+  }
+  .featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 36px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 6px 14px;
+  }
+  .pricing-tag {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .pricing-fit {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--ink-faint);
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+  .pricing-price {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .pricing-price span {
+    font-size: 20px;
+    color: var(--ink-faint);
+    font-style: italic;
+    font-weight: 300;
+  }
+  .pricing-price.custom {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 44px;
+  }
+  .pricing-setup {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+  }
+  .pricing-list {
+    list-style: none;
+    margin-bottom: 32px;
+    flex-grow: 1;
+  }
+  .pricing-list li {
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+  .pricing-list li::before {
+    content: '';
+    width: 12px;
+    height: 1px;
+    background: var(--ink);
+    margin-right: 12px;
+    margin-top: 9px;
+    flex-shrink: 0;
+  }
+  .pricing-list li:last-child { border-bottom: none; }
+  .pricing-list li.intro {
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .pricing-list li.intro::before { display: none; }
+
+  .pricing-cta {
+    display: block;
+    text-align: center;
+    padding: 14px 20px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: all 0.2s ease;
+  }
+  .pricing-cta:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .pricing-card.featured .pricing-cta {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .pricing-card.featured .pricing-cta:hover {
+    background: var(--accent-hover);
+  }
+
+  @media (max-width: 900px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card { padding: 48px 32px; }
+    .pricing-price { font-size: 56px; }
+  }
+
+  /* ─── FAQ ─────────────────────────────────────────────────── */
+  .faq-list {
+    margin-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 32px 0;
+    cursor: pointer;
+  }
+  summary {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.015em;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--ink);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+';
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 300;
+    font-size: 28px;
+    color: var(--ink-faint);
+    transition: transform 0.3s ease;
+    line-height: 1;
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p {
+    margin-top: 18px;
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    max-width: 720px;
+  }
+
+  /* ─── Footer ──────────────────────────────────────────────── */
+  footer {
+    padding: 64px 0 48px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--ink-faint);
+  }
+  footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  footer .footer-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="#" class="logo">Vivid Ridge<span> ai</span></a>
+    <div class="nav-links">
+      <a href="#calculator">Calculator</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ───────────────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">Built for HVAC, plumbing &amp; service businesses</div>
+    <h1>Never miss<br>another <em>call.</em></h1>
+    <p class="hero-sub">
+      Our AI answers your phone, qualifies every lead, and books appointments around the clock — even at three in the morning.
+    </p>
+
+    <a href="tel:+14056030892" class="phone-cta">
+      <div class="phone-cta-label">Call to demo it &amp; book your meeting</div>
+      <div class="phone-cta-number">(405) 603-0892</div>
+      <div class="phone-cta-hint">You'll talk to the AI itself — and it'll book a 30-minute video call with the founder.</div>
+    </a>
+
+    <div class="hero-note"><span></span>Live now — answers in two seconds, twenty-four seven</div>
+  </div>
+</header>
+
+<!-- ─── SHOCKING STATS STRIP ───────────────────────────────────────── -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">32<span>%</span></div>
+        <div class="stat-text">of inbound calls to home services businesses go unanswered.</div>
+        <div class="stat-source">Source: Invoca research</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">42<span>%</span></div>
+        <div class="stat-text">average call booking rate at HVAC companies. Top performers hit 90%.</div>
+        <div class="stat-source">Source: ServiceTitan</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">80<span>%</span></div>
+        <div class="stat-text">of callers hang up the moment they reach a voicemail.</div>
+        <div class="stat-source">Industry research</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ROI CALCULATOR ─────────────────────────────────────────────── -->
+<section id="calculator" class="calculator">
+  <div class="container">
+    <div class="section-label">The math</div>
+    <h2 class="section-h">How much are missed calls<br>costing you <em>right now?</em></h2>
+    <p class="lede">Move the sliders to your business. The number on the right is what's walking out the door every month — money you've already paid to acquire as leads, then lost.</p>
+
+    <div class="calc-grid">
+      <div class="calc-inputs">
+
+        <div class="calc-field">
+          <label>Calls per month</label>
+          <div class="calc-field-row">
+            <span class="calc-value" id="calls-display">100<span class="unit">calls</span></span>
+          </div>
+          <input type="range" min="20" max="500" value="100" step="5" class="calc-slider" id="calls-slider">
+          <div class="calc-range-labels"><span>20</span><span>500+</span></div>
+        </div>
+
+        <div class="calc-field">
+          <label>Average ticket value</label>
+          <div class="calc-field-row">
+            <span class="calc-value" id="ticket-display">$300<span class="unit">avg</span></span>
+          </div>
+          <input type="range" min="50" max="2000" value="300" step="25" class="calc-slider" id="ticket-slider">
+          <div class="calc-range-labels"><span>$50</span><span>$2,000</span></div>
+        </div>
+
+        <div class="calc-field">
+          <label>Calls you currently miss</label>
+          <div class="calc-field-row">
+            <span class="calc-value" id="miss-display">30<span class="unit">% of calls</span></span>
+          </div>
+          <input type="range" min="5" max="60" value="30" step="1" class="calc-slider" id="miss-slider">
+          <div class="calc-range-labels"><span>5%</span><span>60%</span></div>
+        </div>
+
+      </div>
+
+      <div class="calc-result">
+        <div class="calc-result-label">You're losing approximately</div>
+        <div class="calc-result-amount" id="result-monthly">$9,000</div>
+        <div class="calc-result-period">every month</div>
+        <div class="calc-result-divider"></div>
+        <div class="calc-result-yearly">
+          That's <strong id="result-yearly">$108,000</strong><br>walking out the door every year.
+        </div>
+        <a href="tel:+14056030892" class="calc-cta">Stop the leak — call now</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHAT HAPPENS WHEN YOU CALL ─────────────────────────────────── -->
+<section class="call-flow">
+  <div class="container">
+    <div class="flow-intro">
+      <span class="section-label-centered">When you call</span>
+      <h2>The call <em>is</em> the demo. And it books your real one.</h2>
+    </div>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="flow-step-num">i.</span>
+        <div class="flow-step-title">The AI picks up</div>
+        <p class="flow-step-body">In about two seconds. Sounds like a real person. Ask it anything you'd ask a sales rep.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-num">ii.</span>
+        <div class="flow-step-title">You experience the product</div>
+        <p class="flow-step-body">This is exactly what your customers would hear. Try to confuse it. Stress test it. See for yourself.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-num">iii.</span>
+        <div class="flow-step-title">It books your demo</div>
+        <p class="flow-step-body">If you're interested, the AI schedules a free 30-minute video call with the founder — right then on the call.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-num">iv.</span>
+        <div class="flow-step-title">You get the invite</div>
+        <p class="flow-step-body">Calendar invite hits your email with the Zoom link. Show up, get your questions answered, decide if it's a fit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ────────────────────────────────────────────────── -->
+<section id="how" class="standard">
+  <div class="container">
+    <div class="section-label">How it works for your business</div>
+    <h2 class="section-h">Three steps. <em>That's it.</em></h2>
+    <p class="lede">No apps to install, no software to learn. We forward your phone to our AI and the rest is invisible.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">i.</div>
+        <h3>Forward your line</h3>
+        <p>Keep your existing phone number. We just route the calls you'd otherwise miss to our AI receptionist — after hours, when you're slammed, or all day if you want.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">ii.</div>
+        <h3>The AI answers</h3>
+        <p>It picks up in two seconds, sounds like a real person, and handles the conversation naturally. It knows your services, your hours, your pricing, your service area.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">iii.</div>
+        <h3>You get the booking</h3>
+        <p>Every lead goes straight to your calendar with a text alert to your phone. You wake up to a full schedule instead of missed calls.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES ────────────────────────────────────────────────────── -->
+<section id="features" class="standard">
+  <div class="container">
+    <div class="section-label">What you get</div>
+    <h2 class="section-h">Everything a great<br>receptionist would do. <em>Without the salary.</em></h2>
+
+    <div class="features-grid">
+      <div class="feature">
+        <span class="marker"></span>
+        <h3>Available 24/7/365</h3>
+        <p>It never calls in sick, never takes lunch, and never misses an after-hours emergency. The calls you've been losing are now revenue.</p>
+      </div>
+      <div class="feature">
+        <span class="marker"></span>
+        <h3>Sounds like a person</h3>
+        <p>Real warmth, real empathy, real conversation. Most callers don't realize they're talking to AI until you tell them.</p>
+      </div>
+      <div class="feature">
+        <span class="marker"></span>
+        <h3>Books straight to your calendar</h3>
+        <p>Every appointment lands in Google Calendar in real time. You get a text alert with the lead details the moment it happens.</p>
+      </div>
+      <div class="feature">
+        <span class="marker"></span>
+        <h3>Transfers when needed</h3>
+        <p>If a caller wants a real human, the AI transfers them straight to your cell. It knows when to step aside.</p>
+      </div>
+      <div class="feature">
+        <span class="marker"></span>
+        <h3>Trained on your business</h3>
+        <p>We program your specific services, pricing, hours, and FAQs so it answers like someone who actually works for you.</p>
+      </div>
+      <div class="feature">
+        <span class="marker"></span>
+        <h3>Live in 48 hours</h3>
+        <p>From the moment you say go, we have you up and running in two business days. No long contracts, no setup nightmare.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DEMO PANEL ──────────────────────────────────────────────────── -->
+<section class="demo-panel">
+  <div class="container">
+    <h2 class="section-h">Don't take our word for it.<br><em>Call the AI yourself.</em></h2>
+    <p class="lede">Pretend you're a customer with a broken AC. Try to confuse it. Ask it weird questions. When you're done, it'll book your real demo with the founder — all on the same call.</p>
+
+    <a href="tel:+14056030892" class="phone-cta">
+      <div class="phone-cta-label">Live now</div>
+      <div class="phone-cta-number">(405) 603-0892</div>
+      <div class="phone-cta-hint">Free, no signup, hangs up when you do.</div>
+    </a>
+  </div>
+</section>
+
+<!-- ─── PRICING — THREE TIERS ───────────────────────────────────────── -->
+<section id="pricing" class="standard">
+  <div class="container">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-h">Simple. <em>No surprises.</em></h2>
+    <p class="lede">Pick the plan that fits your call volume. Every plan is month-to-month with no contracts. Cancel anytime.</p>
+
+    <div class="pricing-grid">
+
+      <!-- STANDARD -->
+      <div class="pricing-card">
+        <div class="pricing-tag">Standard</div>
+        <div class="pricing-fit">For small shops with 1–3 employees</div>
+        <div class="pricing-price">$299<span> /mo</span></div>
+        <div class="pricing-setup">+ one-time $399 setup fee</div>
+        <ul class="pricing-list">
+          <li>Up to 150 calls per month</li>
+          <li>$1 per call beyond that</li>
+          <li>One dedicated phone number</li>
+          <li>Custom-trained on your business</li>
+          <li>Google Calendar integration</li>
+          <li>Real-time text alerts</li>
+          <li>Live transfer to your cell</li>
+          <li>Live in 48 hours</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <a href="tel:+14056030892" class="pricing-cta">Call to get started</a>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="pricing-card featured">
+        <div class="featured-badge">Most popular</div>
+        <div class="pricing-tag">Premium</div>
+        <div class="pricing-fit">For mid-sized shops with 5–15 employees</div>
+        <div class="pricing-price">$499<span> /mo</span></div>
+        <div class="pricing-setup">+ one-time $399 setup fee</div>
+        <ul class="pricing-list">
+          <li class="intro">Everything in Standard, plus:</li>
+          <li>Up to 500 calls per month</li>
+          <li>$0.75 per call beyond that</li>
+          <li>Up to 3 phone numbers (multi-location)</li>
+          <li>Custom voice from premium library</li>
+          <li>Priority setup — live in 24 hours</li>
+          <li>Advanced integrations (Housecall Pro, ServiceTitan, Jobber)</li>
+          <li>Dedicated account manager</li>
+          <li>Monthly call analytics report</li>
+        </ul>
+        <a href="tel:+14056030892" class="pricing-cta">Call to get started</a>
+      </div>
+
+      <!-- ENTERPRISE -->
+      <div class="pricing-card">
+        <div class="pricing-tag">Enterprise</div>
+        <div class="pricing-fit">For large operations with 20+ employees</div>
+        <div class="pricing-price custom">Custom</div>
+        <div class="pricing-setup">Tailored to your operation</div>
+        <ul class="pricing-list">
+          <li class="intro">Everything in Premium, plus:</li>
+          <li>Unlimited calls</li>
+          <li>Unlimited phone numbers</li>
+          <li>Custom integrations &amp; workflows</li>
+          <li>Dedicated implementation team</li>
+          <li>SLA guarantees</li>
+          <li>White-label voice options</li>
+          <li>Quarterly business review</li>
+          <li>Priority 24/7 support</li>
+        </ul>
+        <a href="tel:+14056030892" class="pricing-cta">Call to discuss</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ────────────────────────────────────────────────────────── -->
+<section id="faq" class="standard">
+  <div class="container">
+    <div class="section-label">Common questions</div>
+    <h2 class="section-h">Things people <em>actually ask.</em></h2>
+
+    <div class="faq-list">
+      <details>
+        <summary>Wait, the call IS the demo?</summary>
+        <p>Yes. When you call our number, you're talking to the exact AI receptionist we'd set up for your business. It'll answer your questions, walk you through what we do, and book a 30-minute video call with the founder right there on the call. The whole experience is a working demo of the product. No forms to fill out, no waiting for a sales rep to email you back.</p>
+      </details>
+      <details>
+        <summary>What happens if I go over my call limit?</summary>
+        <p>Nothing breaks — we just bill the overage at the rate listed on your plan ($1 per call on Standard, $0.75 per call on Premium). If you're consistently going over, that's a sign you should move up a tier and we'll help you do it. Most clients never come close to their cap.</p>
+      </details>
+      <details>
+        <summary>Is this just ChatGPT?</summary>
+        <p>Not quite. We use Claude under the hood — Anthropic's most advanced AI — plus a custom voice generation engine and our own logic for booking appointments and integrating with your calendar. ChatGPT is one piece of the puzzle. We built the whole system around what actually works on a phone call.</p>
+      </details>
+      <details>
+        <summary>What if it makes a mistake on a call?</summary>
+        <p>Every booking is sent to your phone as a text in real time, so you can review and fix anything before the customer arrives. The AI also transfers to you anytime someone asks for a real person — it knows when to step aside.</p>
+      </details>
+      <details>
+        <summary>Can I keep my existing phone number?</summary>
+        <p>Yes. There are two ways: we can either forward your existing line to the AI, or port your number over to our system entirely. Either works. Most clients just forward calls after-hours or when their line is busy.</p>
+      </details>
+      <details>
+        <summary>How long does setup take?</summary>
+        <p>About forty-eight hours from the moment you say go on the Standard plan. Premium clients get priority setup in twenty-four hours. Most of that time is spent making sure the AI knows your specific pricing, hours, services, and how to handle the questions your real customers actually ask.</p>
+      </details>
+      <details>
+        <summary>What if your system goes down?</summary>
+        <p>Calls automatically fall back to your existing line, so you never miss a call even if our system has a hiccup. We run on top of Twilio and Anthropic's infrastructure, both of which have ninety-nine point nine percent uptime.</p>
+      </details>
+      <details>
+        <summary>What businesses is this for?</summary>
+        <p>Service businesses where missed calls equal lost revenue — HVAC, plumbing, electrical, locksmiths, garage door, lawn care, pest control, auto repair, towing, dog grooming, cleaning, handymen, roofers, and so on. If your customers call to book service, this is for you. We're a particularly strong fit for shops with 3 to 15 technicians.</p>
+      </details>
+      <details>
+        <summary>Is there a contract?</summary>
+        <p>No. All plans are month-to-month and you can cancel anytime with no penalty. We earn your business every month or we don't deserve it.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-mark">Vivid Ridge ai</div>
+    <div>An AI phone receptionist, built by Vivid Ridge LLC.</div>
+  </div>
+</footer>
+
+<script>
+  // ─── ROI Calculator ─────────────────────────────────────────────
+  const callsSlider = document.getElementById('calls-slider');
+  const ticketSlider = document.getElementById('ticket-slider');
+  const missSlider = document.getElementById('miss-slider');
+  const callsDisplay = document.getElementById('calls-display');
+  const ticketDisplay = document.getElementById('ticket-display');
+  const missDisplay = document.getElementById('miss-display');
+  const resultMonthly = document.getElementById('result-monthly');
+  const resultYearly = document.getElementById('result-yearly');
+
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function updateCalc() {
+    const calls = parseInt(callsSlider.value);
+    const ticket = parseInt(ticketSlider.value);
+    const missPct = parseInt(missSlider.value);
+
+    // Display the input values
+    callsDisplay.innerHTML = calls + (calls >= 500 ? '+' : '') + '<span class="unit">calls</span>';
+    ticketDisplay.innerHTML = '$' + ticket + '<span class="unit">avg</span>';
+    missDisplay.innerHTML = missPct + '<span class="unit">% of calls</span>';
+
+    // Calculation: missed calls × ticket × industry-typical close rate (60%)
+    // The 60% accounts for the fact that not every answered call would have closed
+    const missedCalls = calls * (missPct / 100);
+    const monthlyLoss = missedCalls * ticket * 0.6;
+    const yearlyLoss = monthlyLoss * 12;
+
+    resultMonthly.textContent = fmt(monthlyLoss);
+    resultYearly.textContent = fmt(yearlyLoss);
+  }
+
+  callsSlider.addEventListener('input', updateCalc);
+  ticketSlider.addEventListener('input', updateCalc);
+  missSlider.addEventListener('input', updateCalc);
+  updateCalc();
+</script>
+
+</body>
+</html>
